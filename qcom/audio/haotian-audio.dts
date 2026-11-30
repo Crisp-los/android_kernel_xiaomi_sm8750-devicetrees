@@ -1,0 +1,13 @@
+/dts-v1/;
+/plugin/;
+
+#include "sun-audio.dtsi"
+#include "haotian-audio.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Haotian based on SM8750";
+	compatible = "qcom,sun-mtp\0qcom,sun\0qcom,sunp-mtp\0qcom,sunp\0qcom,mtp";
+	qcom,msm-id = <0x100026a 0x20000 0x27f 0x10000 0x26a 0x10000 0x27f 0x20000 0x26a 0x20000 0x100027f 0x10000 0x100026a 0x10000 0x100027f 0x20000>;
+	qcom,board-id = <0x40008 0x00>;
+	xiaomi,miboard-id = <0x01 0x00>;
+};
