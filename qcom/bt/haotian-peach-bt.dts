@@ -1,0 +1,57 @@
+/dts-v1/;
+/plugin/;
+
+#include "sun-peach-bt.dtsi"
+
+&soc {
+	bt_peach {
+		qcom,pdc_init_table = "{class: wlan_pdc, ss: rf, res: s5f.m, enable: 1}\0{class: wlan_pdc, ss: rf, res: s5f.v, enable: 1}\0{class: wlan_pdc, ss: rf, res: s5f.v, upval: 876}\0{class: wlan_pdc, ss: rf, res: s5f.v, dwnval: 876}";
+		qcom,bt-vdd-wlan-aon-config = <0xd5de0 0xfcee0 0x00 0x00 0x01>;
+		qcom,bt-vdd-wlan-aon-supply = <&S4D>;
+		qcom,bt-vdd-rfa1p25-config = <0x140500 0x147260 0x00 0x01 0x00>;
+		qcom,bt-vdd-rfa1p8-config = <0x1c61a0 0x1e8480 0x00 0x01 0x00>;
+		qcom,bt-vdd-rfa0p75-config = <0xd5de0 0xf4240 0x00 0x01 0x00>;
+		qcom,bt-vdd-dig-config = <0x88b80 0xfcee0 0x00 0x01 0x00>;
+		qcom,bt-vdd-aon-config = <0xd5de0 0xf4240 0x00 0x01 0x01>;
+		qcom,bt-ant-ldo-config = <0x1b7740 0x1c61a0 0x00 0x01 0x00>;
+		qcom,bt-vdd12-io-config = <0x124f80 0x124f80 0x7530 0x01 0x01>;
+		qcom,bt-vdd18-aon-config = <0x1b7740 0x1b7740 0x7530 0x01 0x01>;
+		qcom,bt-vdd-rfa1p25-supply = <&S7I>;
+		qcom,bt-vdd-rfa1p8-supply = <&S3G>;
+		qcom,bt-vdd-rfa0p75-supply = <&S5F>;
+		qcom,bt-vdd-aon-supply = <&S5F>;
+		qcom,bt-vdd-dig-supply = <&S4D>;
+		qcom,bt-ant-ldo-supply = <&L6K>;
+		qcom,bt-vdd12-io-supply = <&L2F>;
+		qcom,bt-vdd18-aon-supply = <&L3F>;
+		qcom,qmp = <&aoss_qmp>;
+		qcom,bt-reset-gpio = <0x96 0x03 0x00>;
+		qcom,bt-fmd-clk-gpio = <0x96 0x06 0x00>;
+		qcom,bt-sw-ctrl-gpio = <&tlmm 0x12 0x00>;
+		qcom,wl-reset-gpio = <&tlmm 0x10 0x00>;
+		mpm_wake_set_gpios = <0x12 0x09>;
+		pinctrl-2 = <0x18b>;
+		pinctrl-1 = <0x18a>;
+		pinctrl-0 = <0x189>;
+		pinctrl-names = "bt_uwb_en\0sw_ctrl\0bt_fmd_clk_en";
+		qcom,peach-bt;
+		clock-names = "bt_rf_clk1";
+		clocks = <&rpmhcc 0x06>;
+		nvmem-cell-names = "fmd_set\0fmd_chg_pon\0fmd_cnt2_stop";
+		nvmem-cells = <0xe5 0xe7 0xe8>;
+		compatible = "qcom,peach-bt";
+	};
+};
+
+&qupv3_se14_4uart {
+	status = "ok";
+};
+
+
+/ {
+	model = "Qualcomm Technologies, Inc. Haotian based on SM8750";
+	compatible = "qcom,sun-mtp\0qcom,sun\0qcom,sunp-mtp\0qcom,sunp\0qcom,mtp";
+	qcom,msm-id = <0x100026a 0x20000 0x27f 0x10000 0x26a 0x10000 0x27f 0x20000 0x26a 0x20000 0x100027f 0x10000 0x100026a 0x10000 0x100027f 0x20000>;
+	qcom,board-id = <0x40008 0x00>;
+	xiaomi,miboard-id = <0x01 0x00>;
+};
