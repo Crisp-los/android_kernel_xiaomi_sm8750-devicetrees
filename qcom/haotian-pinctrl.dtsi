@@ -791,7 +791,7 @@
 };
 
 &tlmm {
-	cnss_bt_sw_ctrl: cnss_wlan_sw_ctrl {
+	cnss_bt_sw_ctrl: cnss_bt_sw_ctrl {
 		mux {
 			function = "wcn_sw_ctrl";
 			pins = "gpio18";

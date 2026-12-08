@@ -3978,6 +3978,6 @@
 };
 
 &BOB2 {
-	regulator-max-microvolt = "\02K";
+	regulator-max-microvolt = <0x324b00>;
 	regulator-min-microvolt = <0x294280>;
 };

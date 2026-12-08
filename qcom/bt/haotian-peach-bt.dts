@@ -1,7 +1,9 @@
 /dts-v1/;
 /plugin/;
 
-#include "sun-peach-bt.dtsi"
+/* Reuse the pin states exported by the haotian board overlay.
+ * Defining them again here can leave stale phandles when DTBOs are merged.
+ */
 
 &soc {
 	bt_peach {
@@ -25,20 +27,20 @@
 		qcom,bt-vdd12-io-supply = <&L2F>;
 		qcom,bt-vdd18-aon-supply = <&L3F>;
 		qcom,qmp = <&aoss_qmp>;
-		qcom,bt-reset-gpio = <0x96 0x03 0x00>;
-		qcom,bt-fmd-clk-gpio = <0x96 0x06 0x00>;
+		qcom,bt-reset-gpio = <&pm8550ve_f_gpios 0x03 0x00>;
+		qcom,bt-fmd-clk-gpio = <&pm8550ve_f_gpios 0x06 0x00>;
 		qcom,bt-sw-ctrl-gpio = <&tlmm 0x12 0x00>;
 		qcom,wl-reset-gpio = <&tlmm 0x10 0x00>;
 		mpm_wake_set_gpios = <0x12 0x09>;
-		pinctrl-2 = <0x18b>;
-		pinctrl-1 = <0x18a>;
-		pinctrl-0 = <0x189>;
+		pinctrl-2 = <&bt_fmd_clk_en>;
+		pinctrl-1 = <&cnss_bt_sw_ctrl>;
+		pinctrl-0 = <&bt_uwb_en>;
 		pinctrl-names = "bt_uwb_en\0sw_ctrl\0bt_fmd_clk_en";
 		qcom,peach-bt;
 		clock-names = "bt_rf_clk1";
 		clocks = <&rpmhcc 0x06>;
 		nvmem-cell-names = "fmd_set\0fmd_chg_pon\0fmd_cnt2_stop";
-		nvmem-cells = <0xe5 0xe7 0xe8>;
+		nvmem-cells = <&fmd_set &fmd_chg_pon &fmd_cnt2_stop>;
 		compatible = "qcom,peach-bt";
 	};
 };
@@ -54,4 +56,31 @@
 	qcom,msm-id = <0x100026a 0x20000 0x27f 0x10000 0x26a 0x10000 0x27f 0x20000 0x26a 0x20000 0x100027f 0x10000 0x100026a 0x10000 0x100027f 0x20000>;
 	qcom,board-id = <0x40008 0x00>;
 	xiaomi,miboard-id = <0x01 0x00>;
+};
+
+&swr4 {
+	btswr_slave: btswr-slave {
+		compatible = "qcom,btfmswr_slave";
+		reg = <0x02 0x08170220>;
+	};
+};
+
+// FM changes
+&qupv3_se5_i2c {
+    status = "ok";
+	fm_rtc6226: nq@64 {
+		compatible = "rtc6226";
+		reg = <0x64>;
+		fmint-gpio = <&tlmm 84 0>;
+		vdd-supply = <&L16B>;
+		rtc6226,vdd-supply-voltage = <2800000 2800000>;
+		rtc6226,vdd-load = <15000>;
+		vio-supply = <&L15B>;
+		rtc6226,vio-supply-voltage = <1800000 1800000>;
+	};
+};
+
+
+&qupv3_se13_q2spi {
+	status = "ok";
 };
