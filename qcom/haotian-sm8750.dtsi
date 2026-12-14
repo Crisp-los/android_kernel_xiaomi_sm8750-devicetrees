@@ -3981,3 +3981,14 @@
 	regulator-max-microvolt = <0x324b00>;
 	regulator-min-microvolt = <0x294280>;
 };
+
+/* Haotian has no RPMh resources for PM8010 N. */
+&regulator_ocp_notifier {
+	/delete-property/ periph-d40-supply;
+	/delete-property/ periph-d41-supply;
+	/delete-property/ periph-d42-supply;
+	/delete-property/ periph-d43-supply;
+	/delete-property/ periph-d44-supply;
+	/delete-property/ periph-d45-supply;
+	/delete-property/ periph-d46-supply;
+};
